@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Movie Tier List</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="top-actions">
+          <button class="icon-button" id="openToolsButton" type="button" aria-label="打开添加工具" title="打开添加工具">
+            ⚙
+          </button>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="board" aria-label="电影排名榜">
+          <section class="tier-row tier-hot" aria-label="夯">
+            <div class="tier-label">夯</div>
+            <div class="poster-lane" data-tier="hot"></div>
+          </section>
+
+          <section class="tier-row tier-top" aria-label="顶级">
+            <div class="tier-label">顶级</div>
+            <div class="poster-lane" data-tier="top"></div>
+          </section>
+
+          <section class="tier-row tier-elite" aria-label="人上人">
+            <div class="tier-label">人上人</div>
+            <div class="poster-lane" data-tier="elite"></div>
+          </section>
+
+          <section class="tier-row tier-npc" aria-label="NPC">
+            <div class="tier-label">NPC</div>
+            <div class="poster-lane" data-tier="npc"></div>
+          </section>
+
+          <section class="tier-row tier-bad" aria-label="拉完了">
+            <div class="tier-label">拉完了</div>
+            <div class="poster-lane" data-tier="bad"></div>
+          </section>
+
+          <section class="tier-row unranked-row" aria-label="待排名">
+            <div class="tier-label">待排名</div>
+            <div class="poster-lane" data-tier="unranked"></div>
+          </section>
+        </section>
+      </main>
+
+      <div class="tool-overlay is-hidden" id="toolOverlay" aria-hidden="true">
+        <aside class="add-panel tool-drawer" aria-label="添加电影">
+          <div class="panel-title-row">
+            <div class="panel-heading">
+              <h2>添加电影</h2>
+              <p>上传本地海报，或用 TMDB 在线搜索。</p>
+            </div>
+            <button class="icon-button subtle" id="closeToolsButton" type="button" aria-label="关闭添加工具" title="关闭">
+              ×
+            </button>
+          </div>
+
+          <div class="segmented-control" role="tablist" aria-label="添加方式">
+            <button class="segment-button is-active" id="uploadTab" type="button" role="tab" aria-selected="true">
+              本地上传
+            </button>
+            <button class="segment-button" id="searchTab" type="button" role="tab" aria-selected="false">
+              在线搜索
+            </button>
+          </div>
+
+          <section class="tab-panel" id="uploadPanel" role="tabpanel" aria-labelledby="uploadTab">
+            <label class="field">
+              <span>电影名</span>
+              <input id="localTitleInput" type="text" placeholder="例如：霸王别姬" autocomplete="off" />
+            </label>
+
+            <label class="upload-drop" for="posterFileInput">
+              <input id="posterFileInput" type="file" accept="image/*" />
+              <span class="upload-title">选择本地海报</span>
+              <span class="upload-subtitle" id="selectedFileName">支持 JPG、PNG、WebP</span>
+            </label>
+
+            <button class="primary-button" id="addLocalButton" type="button">添加到待排名</button>
+            <p class="helper-text" id="uploadStatus" aria-live="polite"></p>
+          </section>
+
+          <section class="tab-panel is-hidden" id="searchPanel" role="tabpanel" aria-labelledby="searchTab">
+            <label class="field">
+              <span>TMDB API Key / Read Access Token</span>
+              <input id="apiKeyInput" type="password" placeholder="只保存在本机浏览器" autocomplete="off" />
+            </label>
+
+            <label class="field">
+              <span>搜索电影</span>
+              <div class="inline-field">
+                <input id="searchInput" type="search" placeholder="输入中文或英文片名" autocomplete="off" />
+                <button class="primary-button compact" id="searchButton" type="button">搜索</button>
+              </div>
+            </label>
+
+            <div class="search-meta">
+              <p class="helper-text" id="searchStatus" aria-live="polite"></p>
+              <button class="ghost-button compact is-hidden" id="confirmSearchButton" type="button">确定添加</button>
+            </div>
+
+            <div class="search-results" id="searchResults" aria-label="搜索结果"></div>
+          </section>
+
+          <div class="panel-footer">
+            <button class="primary-button full-button" id="exportImageButton" type="button">导出图片</button>
+            <p class="helper-text" id="exportStatus" aria-live="polite"></p>
+            <button class="ghost-button danger-button" id="clearAllButton" type="button">清空全部</button>
+          </div>
+        </aside>
+      </div>
+
+      <footer class="site-footer">
+        在线搜索结果来自 TMDB。本工具未获得 TMDB 认可或认证。
+      </footer>
+    </div>
+
+    <div class="delete-zone" id="deleteZone" aria-label="拖到这里删除">
+      <span class="delete-mark">×</span>
+      <span>拖到这里删除</span>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
